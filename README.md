@@ -24,10 +24,23 @@ and admins manage event categories.
 
 ```
 backend/     Spring Boot API   (controller -> service -> repository -> entity, dto, exception, config)
-frontend/    React app         (pages, components, services, types)
+frontend/    React app         (pages, components, context, hooks, services, types)
 postman/     Postman collection - add every new API here
 docs/        ER diagram and other notes
 ```
+
+### Frontend pages are grouped by role
+
+```
+frontend/src/pages/
+  public/      anyone        Home, Event Detail, Login, Register, Not Found
+  attendee/    ATTENDEE      My Bookings
+  organiser/   ORGANISER     Dashboard, Create/Edit Event
+  admin/       ADMIN         Admin Panel
+```
+
+Protected routes are wrapped in `RequireRole` (`src/components/RequireRole.tsx`):
+guests go to `/login`, wrong role goes to `/`. The backend must **also** check the role on every protected API.
 
 ## Prerequisites
 
