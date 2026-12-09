@@ -1,0 +1,19 @@
+{
+  "info": {
+    "name": "EventZone API",
+    "description": "FSE Java Capstone - Team 59. Add a request here for every API you build.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Backend (Maven / Java)
+backend/target/
+*.class
+hs_err_pid*
+
+# Frontend (Node)
+node_modules/
+frontend/dist/
+*.local
+.env
+.env.*
+!.env.example
+
+# IDEs
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,13 @@
+# PostgreSQL. Run with: SPRING_PROFILES_ACTIVE=prod
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/eventzone}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  sql:
+    init:
+      mode: never

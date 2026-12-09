@@ -1,0 +1,17 @@
+# Local development: in-memory H2 database (data resets on every restart)
+spring:
+  datasource:
+    url: jdbc:h2:mem:eventzone;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true      # http://localhost:8080/h2-console  (JDBC URL above, user: sa)
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    defer-datasource-initialization: true   # run data.sql AFTER tables are created
+  sql:
+    init:
+      mode: always       # loads src/main/resources/data.sql if present (seed data)
