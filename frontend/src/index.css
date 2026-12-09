@@ -32,6 +32,16 @@ body {
   margin-left: 16px;
 }
 
+.link-button {
+  margin-left: 16px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
 .app-main {
   min-height: calc(100vh - 110px);
   padding: 24px;
