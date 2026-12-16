@@ -70,6 +70,16 @@ guests go to `/login`, wrong role goes to `/`. The backend must **also** check t
 
 ### Using PostgreSQL instead of H2
 
+Create the database and tables once (scripts in `backend/src/main/resources/db/`):
+
+```bash
+psql -U postgres -c "CREATE DATABASE eventzone;"
+psql -U postgres -d eventzone -f backend/src/main/resources/db/schema.sql
+psql -U postgres -d eventzone -f backend/src/main/resources/db/seed.sql   # optional sample data
+```
+
+The `prod` profile uses `ddl-auto: validate`: Hibernate checks the entities match these tables and never changes them.
+
 ```bash
 # set DB_URL, DB_USERNAME, DB_PASSWORD, then:
 SPRING_PROFILES_ACTIVE=prod ./mvnw spring-boot:run
@@ -105,6 +115,18 @@ All errors use one format:
 | GET    | /api/events          | Anyone   | Sprint 1 |
 | GET    | /api/events/{id}     | Anyone   | Sprint 1 |
 | GET    | /api/categories      | Anyone   | Sprint 1 |
+| GET    | /api/organiser/events | Organiser | Done (my events + booking totals per ticket category) |
+| GET    | /api/organiser/events/{id} | Organiser owner / Admin | Done |
+| POST   | /api/events          | Organiser | Done |
+| PUT    | /api/events/{id}     | Organiser owner / Admin | Done |
+| DELETE | /api/events/{id}     | Organiser owner / Admin | Done (409 if it has bookings) |
+| GET    | /api/organiser/events/{id}/ticket-categories | Organiser owner | Done |
+| POST   | /api/events/{id}/ticket-categories | Organiser owner | Done |
+| PUT    | /api/ticket-categories/{id} | Organiser owner | Done (capacity can't go below booked seats) |
+| DELETE | /api/ticket-categories/{id} | Organiser owner | Done (409 if it has bookings) |
+
+> **Temporary auth:** until JWT is added, protected APIs read the caller from the `X-User-Id` header
+> (a `users.id`). Only `CurrentUserService` needs changing when JWT lands.
 
 ## Git Workflow
 

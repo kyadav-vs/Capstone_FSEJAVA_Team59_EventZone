@@ -5,7 +5,26 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:8080/api" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "organiserId",
+      "value": "<users.id of org1@eventzone.com>"
+    },
+    {
+      "key": "eventId",
+      "value": ""
+    },
+    {
+      "key": "ticketCategoryId",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": "<event_category.id>"
+    }
   ],
   "item": [
     {
@@ -14,6 +33,169 @@
         "method": "GET",
         "url": "{{baseUrl}}/health"
       }
+    },
+    {
+      "name": "Organiser",
+      "item": [
+        {
+          "name": "My events (dashboard)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{organiserId}}",
+                "description": "Temporary until JWT auth"
+              }
+            ],
+            "url": "{{baseUrl}}/organiser/events"
+          }
+        },
+        {
+          "name": "My event by id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{organiserId}}",
+                "description": "Temporary until JWT auth"
+              }
+            ],
+            "url": "{{baseUrl}}/organiser/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "Create event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{organiserId}}",
+                "description": "Temporary until JWT auth"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/events",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Rock Night 2027\",\n  \"description\": \"Live rock concert\",\n  \"eventDate\": \"2027-01-15T19:00:00+05:30\",\n  \"venue\": \"HICC Hyderabad\",\n  \"coverImageUrl\": \"https://picsum.photos/seed/rock/400\",\n  \"categoryId\": \"{{categoryId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update event",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{organiserId}}",
+                "description": "Temporary until JWT auth"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/events/{{eventId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Rock Night 2027\",\n  \"description\": \"Live rock concert\",\n  \"eventDate\": \"2027-01-15T19:00:00+05:30\",\n  \"venue\": \"HICC Hyderabad\",\n  \"coverImageUrl\": \"https://picsum.photos/seed/rock/400\",\n  \"categoryId\": \"{{categoryId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete event",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{organiserId}}",
+                "description": "Temporary until JWT auth"
+              }
+            ],
+            "url": "{{baseUrl}}/events/{{eventId}}"
+          }
+        },
+        {
+          "name": "List ticket categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{organiserId}}",
+                "description": "Temporary until JWT auth"
+              }
+            ],
+            "url": "{{baseUrl}}/organiser/events/{{eventId}}/ticket-categories"
+          }
+        },
+        {
+          "name": "Add ticket category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{organiserId}}",
+                "description": "Temporary until JWT auth"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/events/{{eventId}}/ticket-categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"General\",\n  \"price\": 999.00,\n  \"totalSeats\": 200\n}"
+            }
+          }
+        },
+        {
+          "name": "Update ticket category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{organiserId}}",
+                "description": "Temporary until JWT auth"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/ticket-categories/{{ticketCategoryId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"General\",\n  \"price\": 999.00,\n  \"totalSeats\": 200\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete ticket category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{organiserId}}",
+                "description": "Temporary until JWT auth"
+              }
+            ],
+            "url": "{{baseUrl}}/ticket-categories/{{ticketCategoryId}}"
+          }
+        }
+      ]
     }
   ]
 }
