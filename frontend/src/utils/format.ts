@@ -29,3 +29,10 @@ export function toDateTimeLocal(iso: string): string {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
+
+/** Ticket price range for event cards: "₹999 – ₹2,499", or one price if all tickets cost the same. */
+export function formatPriceRange(min: number | null, max: number | null): string {
+  if (min === null) return 'Tickets coming soon'
+  if (max === null || max === min) return formatPrice(min)
+  return `${formatPrice(min)} – ${formatPrice(max)}`
+}

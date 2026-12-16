@@ -2,6 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { DEMO_PASSWORD } from '../mocks/data.ts'
+import { getDb, saveDb } from '../mocks/db.ts'
 import { renderApp } from '../test/renderApp.tsx'
 
 async function openDialog(name: 'Login' | 'Register') {
@@ -60,6 +61,16 @@ describe('Login / Register dialog', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Login' }))
     expect(await within(dialog).findByRole('alert')).toHaveTextContent('Invalid email or password')
     expect(screen.getByRole('dialog')).toBeInTheDocument()
+  })
+
+  it('blocks login for a user the admin deactivated', async () => {
+    const user = getDb().users.find((u) => u.email === 'user1@eventzone.com')!
+    user.active = false
+    saveDb()
+    const { user: ui, dialog } = await openDialog('Login')
+    await ui.click(within(dialog).getByRole('button', { name: 'Attendee' }))
+    await ui.click(within(dialog).getByRole('button', { name: 'Login' }))
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('Your account has been deactivated')
   })
 
   it('sends an organiser to the dashboard after login', async () => {

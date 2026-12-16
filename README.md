@@ -62,7 +62,7 @@ to start again.
 | Admin     | admin@eventzone.com | Password@123   |
 
 The Login dialog has one-click buttons for these demo accounts. New sign-ups are attendees; an admin
-can promote a user to organiser.
+can promote a user to organiser, and deactivate a user (a deactivated user cannot log in).
 
 ## Prerequisites
 

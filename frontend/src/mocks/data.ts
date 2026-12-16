@@ -13,6 +13,8 @@ export interface DbUser {
   /** Demo only. The real backend stores a BCrypt hash, never the password. */
   password: string
   role: Role
+  /** false = deactivated by an admin. Older saved demo data may not have it: treat missing as active. */
+  active?: boolean
   createdAt: string
 }
 
@@ -141,11 +143,11 @@ const seedBookings: Omit<DbBooking, 'createdAt' | 'status'>[] = [
 /** Builds a fresh copy of the demo data. */
 export function createSeedData(): MockDb {
   const users: DbUser[] = [
-    { id: 'u-admin', name: 'Admin', email: 'admin@eventzone.com', password: DEMO_PASSWORD, role: 'ADMIN', createdAt: created },
-    { id: 'u-org1', name: 'Arjun Events', email: 'org1@eventzone.com', password: DEMO_PASSWORD, role: 'ORGANISER', createdAt: created },
-    { id: 'u-org2', name: 'Meera Live', email: 'org2@eventzone.com', password: DEMO_PASSWORD, role: 'ORGANISER', createdAt: created },
-    { id: 'u-att1', name: 'Divya', email: 'user1@eventzone.com', password: DEMO_PASSWORD, role: 'ATTENDEE', createdAt: created },
-    { id: 'u-att2', name: 'Rahul', email: 'user2@eventzone.com', password: DEMO_PASSWORD, role: 'ATTENDEE', createdAt: created },
+    { id: 'u-admin', name: 'Admin', email: 'admin@eventzone.com', password: DEMO_PASSWORD, role: 'ADMIN', active: true, createdAt: created },
+    { id: 'u-org1', name: 'Arjun Events', email: 'org1@eventzone.com', password: DEMO_PASSWORD, role: 'ORGANISER', active: true, createdAt: created },
+    { id: 'u-org2', name: 'Meera Live', email: 'org2@eventzone.com', password: DEMO_PASSWORD, role: 'ORGANISER', active: true, createdAt: created },
+    { id: 'u-att1', name: 'Divya', email: 'user1@eventzone.com', password: DEMO_PASSWORD, role: 'ATTENDEE', active: true, createdAt: created },
+    { id: 'u-att2', name: 'Rahul', email: 'user2@eventzone.com', password: DEMO_PASSWORD, role: 'ATTENDEE', active: true, createdAt: created },
   ]
   const categories: DbCategory[] = [
     { id: 'c-concert', name: 'Concert' },

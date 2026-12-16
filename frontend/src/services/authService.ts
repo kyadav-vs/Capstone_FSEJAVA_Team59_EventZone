@@ -17,6 +17,7 @@ export async function register(request: RegisterRequest): Promise<AuthUser> {
     email,
     password: request.password,
     role: 'ATTENDEE' as const,
+    active: true,
     createdAt: new Date().toISOString(),
   }
   db.users.push(user)
@@ -30,6 +31,9 @@ export async function login(request: LoginRequest): Promise<AuthUser> {
   await delay(null)
   if (!user) {
     throw new ServiceError('UNAUTHORIZED', 'Invalid email or password', '/api/auth/login')
+  }
+  if (user.active === false) {
+    throw new ServiceError('FORBIDDEN', 'Your account has been deactivated. Please contact the admin.', '/api/auth/login')
   }
   const authUser: AuthUser = { id: user.id, name: user.name, email: user.email, role: user.role }
   writeSession(authUser)

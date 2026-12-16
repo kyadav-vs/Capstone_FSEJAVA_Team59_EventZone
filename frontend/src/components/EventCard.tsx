@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { EventSummary } from '../types/event.ts'
-import { formatDateTime, formatPrice } from '../utils/format.ts'
+import { formatDateTime, formatPriceRange } from '../utils/format.ts'
 import './EventCard.css'
 
 const FALLBACK_IMAGE = 'https://picsum.photos/seed/eventzone/800/450'
@@ -17,7 +17,7 @@ function EventCard({ event }: { event: EventSummary }) {
         <p className="event-card-meta">📅 {formatDateTime(event.eventDate)}</p>
         <p className="event-card-meta">📍 {event.venue}</p>
         <p className="event-card-price">
-          {event.minPrice === null ? 'Tickets coming soon' : <>From {formatPrice(event.minPrice)}</>}
+          {formatPriceRange(event.minPrice, event.maxPrice)}
         </p>
       </div>
     </Link>

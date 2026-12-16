@@ -47,7 +47,14 @@ export async function setEventActive(id: string, active: boolean): Promise<void>
 
 export async function listUsers(): Promise<UserSummary[]> {
   requireRole('/api/admin/users', 'ADMIN')
-  const list = getDb().users.map(({ id, name, email, role, createdAt }) => ({ id, name, email, role, createdAt }))
+  const list = getDb().users.map(({ id, name, email, role, createdAt, active }) => ({
+    id,
+    name,
+    email,
+    role,
+    createdAt,
+    active: active !== false,
+  }))
   return delay(list.sort((a, b) => a.name.localeCompare(b.name)))
 }
 
@@ -59,5 +66,17 @@ export async function promoteToOrganiser(id: string): Promise<void> {
   if (!user) throw new ServiceError('NOT_FOUND', 'User not found', path)
   if (user.role !== 'ATTENDEE') throw new ServiceError('BAD_REQUEST', 'Only attendees can be promoted', path)
   user.role = 'ORGANISER'
+  saveDb()
+}
+
+/** Deactivate (block login) or activate a user. Admin accounts cannot be deactivated. */
+export async function setUserActive(id: string, active: boolean): Promise<void> {
+  const path = `/api/admin/users/${id}/active`
+  requireRole(path, 'ADMIN')
+  await delay(null)
+  const user = getDb().users.find((u) => u.id === id)
+  if (!user) throw new ServiceError('NOT_FOUND', 'User not found', path)
+  if (user.role === 'ADMIN') throw new ServiceError('BAD_REQUEST', 'Admin accounts cannot be deactivated', path)
+  user.active = active
   saveDb()
 }

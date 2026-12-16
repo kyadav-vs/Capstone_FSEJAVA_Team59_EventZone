@@ -24,4 +24,6 @@ export interface LoginRequest {
 /** Admin > Users list */
 export interface UserSummary extends AuthUser {
   createdAt: string
+  /** false = deactivated by an admin; the user cannot log in. */
+  active: boolean
 }

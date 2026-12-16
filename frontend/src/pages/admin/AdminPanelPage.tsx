@@ -8,7 +8,14 @@ import Spinner, { PageLoading } from '../../components/Spinner.tsx'
 import StatusBadge from '../../components/StatusBadge.tsx'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { useToast } from '../../hooks/useToast.ts'
-import { getStats, listAllEvents, listUsers, promoteToOrganiser, setEventActive } from '../../services/adminService.ts'
+import {
+  getStats,
+  listAllEvents,
+  listUsers,
+  promoteToOrganiser,
+  setEventActive,
+  setUserActive,
+} from '../../services/adminService.ts'
 import { getErrorMessage } from '../../services/apiClient.ts'
 import {
   countEventsByCategory,
@@ -430,7 +437,23 @@ function UsersTab() {
   const toast = useToast()
   const { data, loading, error, reload } = useAsync(listUsers, [])
   const [toPromote, setToPromote] = useState<UserSummary | null>(null)
+  const [toToggle, setToToggle] = useState<UserSummary | null>(null)
   const [busy, setBusy] = useState(false)
+
+  async function doToggle() {
+    if (!toToggle) return
+    setBusy(true)
+    try {
+      await setUserActive(toToggle.id, !toToggle.active)
+      toast.success(`${toToggle.name} ${toToggle.active ? 'deactivated' : 'activated'}`)
+      reload()
+    } catch (err) {
+      toast.error(getErrorMessage(err))
+    } finally {
+      setBusy(false)
+      setToToggle(null)
+    }
+  }
 
   async function doPromote() {
     if (!toPromote) return
@@ -450,7 +473,7 @@ function UsersTab() {
   return (
     <>
       <h2>Users</h2>
-      <p className="muted">Organiser accounts are created by promoting an attendee.</p>
+      <p className="muted">Organiser accounts are created by promoting an attendee. Deactivated users cannot log in.</p>
       {error && <div className="alert alert-error">{error}</div>}
       {loading ? (
         <PageLoading />
@@ -463,6 +486,7 @@ function UsersTab() {
                 <th>Email</th>
                 <th>Role</th>
                 <th className="hide-mobile">Joined</th>
+                <th>Active</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -478,6 +502,21 @@ function UsersTab() {
                   </td>
                   <td className="hide-mobile">{formatDate(u.createdAt)}</td>
                   <td>
+                    {u.role === 'ADMIN' ? (
+                      <span className="muted">—</span>
+                    ) : (
+                      <label className="switch">
+                        <input
+                          type="checkbox"
+                          checked={u.active}
+                          onChange={() => setToToggle(u)}
+                          aria-label={`${u.active ? 'Deactivate' : 'Activate'} ${u.name}`}
+                        />
+                        <span className="slider" />
+                      </label>
+                    )}
+                  </td>
+                  <td>
                     {u.role === 'ATTENDEE' && (
                       <button type="button" className="btn btn-outline btn-sm" onClick={() => setToPromote(u)}>
                         Promote to Organiser
@@ -489,6 +528,27 @@ function UsersTab() {
             </tbody>
           </table>
         </div>
+      )}
+      {toToggle && (
+        <ConfirmDialog
+          title={toToggle.active ? 'Deactivate user' : 'Activate user'}
+          message={
+            toToggle.active ? (
+              <>
+                Deactivate <strong>{toToggle.name}</strong>? They will not be able to log in until activated again.
+              </>
+            ) : (
+              <>
+                Activate <strong>{toToggle.name}</strong> so they can log in again?
+              </>
+            )
+          }
+          confirmLabel={toToggle.active ? 'Deactivate' : 'Activate'}
+          danger={toToggle.active}
+          busy={busy}
+          onConfirm={doToggle}
+          onCancel={() => setToToggle(null)}
+        />
       )}
       {toPromote && (
         <ConfirmDialog
