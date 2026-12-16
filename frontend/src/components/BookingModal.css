@@ -1,0 +1,122 @@
+.booking-event {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  background: var(--brand-soft);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+}
+
+.booking-section {
+  border: none;
+  padding: 0;
+  margin: 0 0 18px;
+}
+
+.booking-section legend {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.ticket-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticket-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'radio name price'
+    'radio seats price';
+  align-items: center;
+  gap: 0 12px;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ticket-option input {
+  grid-area: radio;
+  accent-color: var(--brand-text);
+  width: 18px;
+  height: 18px;
+}
+
+.ticket-option-name {
+  grid-area: name;
+  font-weight: 600;
+}
+
+.ticket-option-price {
+  grid-area: price;
+  font-weight: 700;
+}
+
+.ticket-option-seats {
+  grid-area: seats;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.ticket-option.selected {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.ticket-option.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.qty-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qty-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--brand);
+  background: var(--surface);
+  color: var(--brand-text);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qty-btn:disabled {
+  border-color: var(--border);
+  color: var(--border);
+  cursor: not-allowed;
+}
+
+.qty-value {
+  min-width: 28px;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.booking-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.booking-total-label {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.booking-total {
+  font-size: 1.4rem;
+}

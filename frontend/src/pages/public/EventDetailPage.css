@@ -1,0 +1,135 @@
+.event-detail-hero {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 21 / 8;
+  background: var(--border);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.event-detail-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
+  align-items: start;
+}
+
+.event-detail-title {
+  font-size: 2rem;
+  margin: 10px 0 12px;
+}
+
+.event-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.section-title {
+  font-size: 1.2rem;
+  margin-top: 24px;
+}
+
+.event-description {
+  white-space: pre-line;
+}
+
+.countdown {
+  display: flex;
+  gap: 10px;
+}
+
+.countdown-part {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  text-align: center;
+  min-width: 64px;
+}
+
+.countdown-part strong {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--brand-text);
+}
+
+.countdown-part span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.ticket-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ticket-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  border-left: 4px solid var(--brand);
+}
+
+.ticket-card h3 {
+  font-size: 1rem;
+  margin: 0 0 2px;
+}
+
+.ticket-card .badge {
+  margin-left: 8px;
+}
+
+.ticket-card.sold-out {
+  opacity: 0.6;
+  border-left-color: var(--border);
+}
+
+.ticket-card-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.book-box {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.book-box-price {
+  font-size: 1.8rem;
+}
+
+@media (width <= 860px) {
+  .event-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-box {
+    position: static;
+    order: -1;
+  }
+
+  .event-detail-hero {
+    aspect-ratio: 16 / 9;
+  }
+}
