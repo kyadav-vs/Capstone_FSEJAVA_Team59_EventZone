@@ -1,10 +1,19 @@
 import { Link } from 'react-router-dom'
+import EmptyState from '../../components/EmptyState.tsx'
 
 function NotFoundPage() {
   return (
     <section>
-      <h1>Page not found</h1>
-      <Link to="/">← Back to events</Link>
+      <EmptyState
+        icon="🧭"
+        title="Page not found"
+        message="The page you are looking for does not exist."
+        action={
+          <Link to="/" className="btn btn-primary">
+            Back to events
+          </Link>
+        }
+      />
     </section>
   )
 }

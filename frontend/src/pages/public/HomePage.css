@@ -1,0 +1,11 @@
+.sort-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.sort-select .input {
+  width: auto;
+  padding: 8px 12px;
+}

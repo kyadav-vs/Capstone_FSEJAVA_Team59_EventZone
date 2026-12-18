@@ -33,14 +33,36 @@ docs/        ER diagram and other notes
 
 ```
 frontend/src/pages/
-  public/      anyone        Home, Event Detail, Login, Register, Not Found
-  attendee/    ATTENDEE      My Bookings
-  organiser/   ORGANISER     Dashboard, Create/Edit Event
-  admin/       ADMIN         Admin Panel
+  public/      anyone        Home (banner, category tabs, search, sort), Event Detail, Not Found
+  account/     logged in     Profile
+  attendee/    ATTENDEE      My Bookings, Booking Confirmation
+  organiser/   ORGANISER     Dashboard, Create/Edit Event, Manage Ticket Categories
+  admin/       ADMIN         Admin Panel (Overview, Categories, Events, Users)
 ```
 
+**Login and Register are a dialog, not pages** (`src/components/AuthDialog.tsx`). They open from the
+top bar; `/login` and `/register` links also just open the dialog. Booking happens in a dialog on
+the event page (`BookingModal.tsx`).
+
 Protected routes are wrapped in `RequireRole` (`src/components/RequireRole.tsx`):
-guests go to `/login`, wrong role goes to `/`. The backend must **also** check the role on every protected API.
+guests are sent to `/` and the Login dialog opens (after login they return to the page they wanted);
+a wrong role goes to `/` with a message. The backend must **also** check the role on every protected API.
+
+### Frontend runs on mock data (no backend calls yet)
+
+All services in `src/services/` read and write a fake database kept in the browser's localStorage
+(`src/mocks/`), with a short fake delay. Their names and shapes match the backend APIs, so connecting
+the real backend later only changes the inside of each service. Use **Reset demo data** in the footer
+to start again.
+
+| Role      | Email               | Password       |
+|-----------|---------------------|----------------|
+| Attendee  | user1@eventzone.com | Password@123   |
+| Organiser | org1@eventzone.com  | Password@123   |
+| Admin     | admin@eventzone.com | Password@123   |
+
+The Login dialog has one-click buttons for these demo accounts. New sign-ups are attendees; an admin
+can promote a user to organiser, and deactivate a user (a deactivated user cannot log in).
 
 ## Prerequisites
 

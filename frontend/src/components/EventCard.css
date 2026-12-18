@@ -1,0 +1,88 @@
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid rgb(16 28 54 / 6%);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgb(16 28 54 / 6%), 0 4px 14px rgb(16 28 54 / 6%);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.event-card:hover,
+.event-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgb(16 28 54 / 8%), 0 14px 32px rgb(16 28 54 / 12%);
+  outline: none;
+}
+
+.event-card:focus-visible {
+  border-color: var(--brand);
+}
+
+.event-card-image {
+  position: relative;
+  height: 180px; /* same height for every card, whatever the image size */
+  flex-shrink: 0;
+  background: var(--border);
+}
+
+.event-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.event-card:hover .event-card-image img {
+  transform: scale(1.04);
+}
+
+.event-card-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgb(255 255 255 / 92%);
+}
+
+.event-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.event-card-body h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+  /* at most 2 lines, and always 2 lines tall, so cards line up */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.5em;
+}
+
+.event-card-meta {
+  margin: 0 0 2px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-card-price {
+  margin: auto 0 0;
+  padding-top: 10px;
+  font-weight: 700;
+  color: var(--brand-text);
+}
