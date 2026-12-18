@@ -23,8 +23,7 @@ public class WebConfig implements WebMvcConfigurer {
     }
 
     /** Simple console request logging (as asked in the spec). */
-    @Bean
-    public CommonsRequestLoggingFilter requestLoggingFilter() {
+    @Bean CommonsRequestLoggingFilter requestLoggingFilter() {
         CommonsRequestLoggingFilter filter = new CommonsRequestLoggingFilter();
         filter.setIncludeQueryString(true);
         filter.setIncludePayload(false);
