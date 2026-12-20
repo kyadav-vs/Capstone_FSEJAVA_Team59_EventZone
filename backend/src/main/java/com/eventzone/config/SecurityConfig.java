@@ -1,7 +1,7 @@
 package com.eventzone.config;
 
 import com.eventzone.error.SecurityErrors;
-import com.eventzone.repository.AccountRepository;
+import com.eventzone.repository.UserRepository;
 
 import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
@@ -43,7 +43,9 @@ class SecurityConfig {
 						// Swagger UI and the OpenAPI document
 						.requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 						// Anyone may browse events (public pages: Home, Event Detail)
-						.requestMatchers(HttpMethod.GET, "/api/events", "/api/events/**").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/events", "/api/events/**", "/api/categories").permitAll()
+						// "Is the backend running?" check (no data, safe to expose)
+						.requestMatchers(HttpMethod.GET, "/api/health").permitAll()
 						.anyRequest().authenticated())
 				.exceptionHandling(config -> config.authenticationEntryPoint(errors).accessDeniedHandler(errors))
 				.oauth2ResourceServer(resource -> resource.authenticationEntryPoint(errors).accessDeniedHandler(errors)
@@ -71,8 +73,8 @@ class SecurityConfig {
 	 * user's UUID alongside email, BCrypt hash and role (as ROLE_ATTENDEE / ROLE_ORGANISER / ROLE_ADMIN).
 	 */
 	@Bean
-	UserDetailsService userDetailsService(AccountRepository accounts) {
-		return email -> accounts.findByEmail(email.strip().toLowerCase(Locale.ROOT))
+	UserDetailsService userDetailsService(UserRepository userRepository) {
+		return email -> userRepository.findByEmailIgnoreCase(email.strip().toLowerCase(Locale.ROOT))
 				.map(account -> new AccountPrincipal(account.getId(), account.getEmail(),
 						account.getPasswordHash(), account.getRole().name()))
 				// Same message as a wrong password, so the response never reveals which emails exist

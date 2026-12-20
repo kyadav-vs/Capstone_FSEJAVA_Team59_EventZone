@@ -1,5 +1,8 @@
 package com.eventzone.entity;
 
+import com.eventzone.constants.UserRole;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -8,18 +11,21 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.ToString;
+import jakarta.persistence.UniqueConstraint;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import org.hibernate.annotations.CreationTimestamp;
-
-import com.eventzone.constants.UserRole;
 
 import java.time.Instant;
 import java.util.UUID;
 
-@ToString(exclude = "passwordHash")
 @Entity
-@Table(name = "users")
+@Table(name = "users", uniqueConstraints = { @UniqueConstraint(name = "uk_users_email", columnNames = "email") })
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class User {
 
 	@Id
@@ -27,9 +33,10 @@ public class User {
 	@Column(name = "id", nullable = false, updatable = false)
 	private UUID id;
 
-	@Column(name = "email", nullable = false, unique = true, length = 254)
+	@Column(name = "email", nullable = false, length = 254)
 	private String email;
 
+	@JsonIgnore
 	@Column(name = "password_hash", nullable = false, length = 255)
 	private String passwordHash;
 
@@ -37,69 +44,26 @@ public class User {
 	private String name;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "role", length = 20)
-	private UserRole role = UserRole.ATTENDEE;
+	@Column(name = "role", nullable = false, length = 20)
+	private UserRole role;
 
 	@CreationTimestamp
 	@Column(name = "created_at", nullable = false, updatable = false)
 	private Instant createdAt;
 
-	protected User() {
-	}
-	
-	public User(String email, String name, String passwordHash, UserRole role) {
+	public User(String email, String passwordHash, String name, UserRole role) {
+
 		this.email = email;
-		this.name = name;
 		this.passwordHash = passwordHash;
+		this.name = name;
 		this.role = role;
 	}
 
-	public UUID getId() {
-		return id;
-	}
-
-	public void setId(UUID id) {
-		this.id = id;
-	}
-
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-	}
-
-	public String getPasswordHash() {
-		return passwordHash;
-	}
-
-	public void setPasswordHash(String passwordHash) {
-		this.passwordHash = passwordHash;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
+	public void updateName(String name) {
 		this.name = name;
 	}
 
-	public UserRole getRole() {
-		return role;
+	public void changePassword(String encodedPassword) {
+		this.passwordHash = encodedPassword;
 	}
-
-	public void setRole(UserRole role) {
-		this.role = role;
-	}
-
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
-
 }

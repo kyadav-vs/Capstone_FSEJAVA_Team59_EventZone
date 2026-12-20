@@ -4,6 +4,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.eventzone.exception.BadRequestException;
+import com.eventzone.exception.ConflictException;
+import com.eventzone.exception.ForbiddenException;
+import com.eventzone.exception.UnauthorizedException;
 import com.eventzone.exception.ResourceNotFoundException;
 import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -39,6 +42,26 @@ class ApiErrorHandler extends ResponseEntityExceptionHandler {
     ResponseEntity<ApiError> badRequest(BadRequestException exception, HttpServletRequest request) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ApiError.of(request.getRequestURI(), "BAD_REQUEST", exception.getMessage()));
+    }
+
+    @ExceptionHandler(UnauthorizedException.class)
+    ResponseEntity<ApiError> unauthorized(UnauthorizedException exception, HttpServletRequest request) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(ApiError.of(request.getRequestURI(), "UNAUTHORIZED", exception.getMessage()));
+    }
+
+    /** Wrong role or not the owner (thrown by CurrentUserService and the organiser services). */
+    @ExceptionHandler(ForbiddenException.class)
+    ResponseEntity<ApiError> forbidden(ForbiddenException exception, HttpServletRequest request) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(ApiError.of(request.getRequestURI(), "FORBIDDEN", exception.getMessage()));
+    }
+
+    /** Duplicate name, or a row that is still in use (e.g. an event with bookings). */
+    @ExceptionHandler(ConflictException.class)
+    ResponseEntity<ApiError> conflict(ConflictException exception, HttpServletRequest request) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiError.of(request.getRequestURI(), "CONFLICT", exception.getMessage()));
     }
 
     @ExceptionHandler(BadCredentialsException.class)

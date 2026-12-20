@@ -1,8 +1,8 @@
 package com.eventzone.controller;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Positive;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -35,10 +35,10 @@ public class BookingController {
 		return bookingService.findMine(jwt.getSubject());
 	}
 
-	@PutMapping("/{id}/cancel")
-	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void cancelBooking(@PathVariable("id") @Positive Long id, @AuthenticationPrincipal Jwt jwt) {
-		bookingService.cancelBooking(jwt.getSubject(), id);
+	@PutMapping("/{bookingRefNum}/cancel")
+	public ResponseEntity<Void> cancelBooking(@PathVariable String bookingRefNum, @AuthenticationPrincipal Jwt jwt) {
+		bookingService.cancelBooking(bookingRefNum, jwt.getSubject());
+		return ResponseEntity.noContent().build();
 	}
 
 }

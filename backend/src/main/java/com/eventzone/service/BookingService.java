@@ -11,6 +11,5 @@ public interface BookingService {
 
 	List<BookingResponse> findMine(String attendeeEmail);
 
-	void cancelBooking(String attendeeEmail, Long id);
-
+	void cancelBooking(String bookingRefNum, String attendeeEmail);
 }
