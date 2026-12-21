@@ -51,6 +51,10 @@ public class User {
 	@Column(name = "created_at", nullable = false, updatable = false)
 	private Instant createdAt;
 
+	/** false = deactivated by an admin; the user cannot log in. Existing rows default to true. */
+	@Column(name = "active", nullable = false, columnDefinition = "boolean not null default true")
+	private boolean active = true;
+
 	public User(String email, String passwordHash, String name, UserRole role) {
 
 		this.email = email;
@@ -65,5 +69,15 @@ public class User {
 
 	public void changePassword(String encodedPassword) {
 		this.passwordHash = encodedPassword;
+	}
+
+	/** Admin: make an attendee an organiser. */
+	public void promoteToOrganiser() {
+		this.role = UserRole.ORGANISER;
+	}
+
+	/** Admin: allow (true) or block (false) login. */
+	public void setActive(boolean active) {
+		this.active = active;
 	}
 }

@@ -16,6 +16,7 @@ CREATE TABLE users (
     name varchar(150) NOT NULL,
     role varchar(20) NOT NULL DEFAULT 'ATTENDEE',
     created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    active boolean NOT NULL DEFAULT TRUE,   -- false = deactivated by an admin, cannot log in
 
     CONSTRAINT users_role_check
         CHECK (role IN ('ATTENDEE', 'ORGANISER', 'ADMIN'))

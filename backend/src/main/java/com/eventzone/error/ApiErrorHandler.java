@@ -12,6 +12,7 @@ import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -48,6 +49,14 @@ class ApiErrorHandler extends ResponseEntityExceptionHandler {
     ResponseEntity<ApiError> unauthorized(UnauthorizedException exception, HttpServletRequest request) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(ApiError.of(request.getRequestURI(), "UNAUTHORIZED", exception.getMessage()));
+    }
+
+    /** Login by a user an admin has deactivated. */
+    @ExceptionHandler(DisabledException.class)
+    ResponseEntity<ApiError> accountDeactivated(HttpServletRequest request) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(ApiError.of(request.getRequestURI(), "ACCOUNT_DEACTIVATED",
+                        "Your account has been deactivated. Please contact the admin."));
     }
 
     /** Wrong role or not the owner (thrown by CurrentUserService and the organiser services). */

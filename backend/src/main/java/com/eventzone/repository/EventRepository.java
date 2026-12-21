@@ -37,4 +37,19 @@ public interface EventRepository extends JpaRepository<Event, UUID> {
     /** Number of events per category id, as [categoryId, count] rows. */
     @Query("select e.category.id, count(e) from Event e group by e.category.id")
     List<Object[]> countPerCategory();
+
+    // ---------- Admin ----------
+
+    /** Admin: every event (active or not), soonest first, with category and organiser loaded. */
+    @Query("select e from Event e join fetch e.category join fetch e.organiser order by e.eventDate")
+    List<Event> findAllForAdmin();
+
+    /** Admin: blocks deleting a category that events still use. */
+    boolean existsByCategoryId(UUID categoryId);
+
+    /** Admin: number of events using a category. */
+    long countByCategoryId(UUID categoryId);
+
+    /** Admin dashboard: number of active events. */
+    long countByActiveTrue();
 }
