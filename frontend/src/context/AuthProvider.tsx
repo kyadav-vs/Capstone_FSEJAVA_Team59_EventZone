@@ -1,5 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react'
-import { readSession, writeSession } from '../services/session.ts'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { readSession, SESSION_EXPIRED_EVENT, writeSession } from '../services/session.ts'
 import { setToken } from '../services/tokenStorage.ts'
 import type { AuthUser } from '../types/user.ts'
 import { AuthContext } from './AuthContext.ts'
@@ -20,6 +20,13 @@ function AuthProvider({ children, initialUser }: AuthProviderProps) {
     }
     return readSession()
   })
+
+  // apiClient sends this when the backend answers 401. Protected pages then open the Login dialog (RequireRole).
+  useEffect(() => {
+    const onExpired = () => setUser(null)
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired)
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired)
+  }, [])
 
   const value = useMemo(
     () => ({
