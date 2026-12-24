@@ -1,12 +1,12 @@
 -- Sample data for PostgreSQL (from the project brief). Run after schema.sql.
--- password_hash values are placeholders until the auth story adds real BCrypt hashes.
+-- password_hash is the BCrypt hash of the demo password Password@123 (local use only).
 
 BEGIN;
 
 INSERT INTO users (email, password_hash, role, name) VALUES
-    ('admin@eventzone.com', '$2a$10$hash', 'ADMIN', 'Admin'),
-    ('org1@eventzone.com', '$2a$10$hash', 'ORGANISER', 'Arjun Events'),
-    ('user1@eventzone.com', '$2a$10$hash', 'ATTENDEE', 'Divya');
+    ('admin@eventzone.com', '$2a$10$HId6RXHLbIjXCPFoYP87OOLQm0lbcoY0Okg8Ymi0BYSLJ61mbu9tK', 'ADMIN', 'Admin'),
+    ('org1@eventzone.com', '$2a$10$HId6RXHLbIjXCPFoYP87OOLQm0lbcoY0Okg8Ymi0BYSLJ61mbu9tK', 'ORGANISER', 'Arjun Events'),
+    ('user1@eventzone.com', '$2a$10$HId6RXHLbIjXCPFoYP87OOLQm0lbcoY0Okg8Ymi0BYSLJ61mbu9tK', 'ATTENDEE', 'Divya');
 
 INSERT INTO event_category (name) VALUES
     ('Concert'), ('Sports'), ('Workshop'), ('Conference');
