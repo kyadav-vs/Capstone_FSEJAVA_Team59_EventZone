@@ -70,6 +70,7 @@ CREATE TABLE booking (
     booking_ref varchar(64) NOT NULL UNIQUE,
     quantity integer NOT NULL,
     status varchar(20) NOT NULL DEFAULT 'CONFIRMED',
+    created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT booking_user_fk
         FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE RESTRICT,
@@ -77,6 +78,12 @@ CREATE TABLE booking (
         FOREIGN KEY (ticket_category_id) REFERENCES ticket_category (id) ON DELETE RESTRICT,
     CONSTRAINT booking_quantity_check CHECK (quantity BETWEEN 1 AND 5),
     CONSTRAINT booking_status_check CHECK (status IN ('CONFIRMED', 'CANCELLED'))
+);
+
+-- Login tokens that were logged out before they expired
+CREATE TABLE revoked_tokens (
+    token_id varchar(36) PRIMARY KEY,
+    expires_at timestamptz NOT NULL
 );
 
 CREATE INDEX event_organiser_idx ON event (organiser_id);
