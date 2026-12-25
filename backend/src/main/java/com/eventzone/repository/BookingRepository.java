@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.eventzone.constants.BookingStatus;
 import com.eventzone.entity.Booking;
 
 import java.util.Collection;
@@ -48,4 +49,7 @@ public interface BookingRepository extends JpaRepository<Booking, UUID> {
             """)
     List<TicketCategoryBookingStats> findConfirmedStats(
             @Param("ticketCategoryIds") Collection<UUID> ticketCategoryIds);
+
+    /** Admin dashboard: number of bookings with this status. */
+    long countByStatus(BookingStatus status);
 }
