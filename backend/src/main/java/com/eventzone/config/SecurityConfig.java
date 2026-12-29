@@ -76,7 +76,7 @@ class SecurityConfig {
 	UserDetailsService userDetailsService(UserRepository userRepository) {
 		return email -> userRepository.findByEmailIgnoreCase(email.strip().toLowerCase(Locale.ROOT))
 				.map(account -> new AccountPrincipal(account.getId(), account.getEmail(),
-						account.getPasswordHash(), account.getRole().name()))
+						account.getPasswordHash(), account.getRole().name(), account.isActive()))
 				// Same message as a wrong password, so the response never reveals which emails exist
 				.orElseThrow(() -> new UsernameNotFoundException("Invalid credentials"));
 	}
