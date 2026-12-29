@@ -259,7 +259,7 @@ function TicketFormModal({ eventId, ticket, onClose, onSaved }: TicketFormModalP
           <input value={values.name} onChange={set('name')} placeholder="e.g. General, VIP" maxLength={100} data-autofocus />
         </FormField>
         <FormField label="Price (₹)" error={errors.price}>
-          <input type="number" min="0" step="0.01" inputMode="decimal" value={values.price} onChange={set('price')} />
+          <input type="text" inputMode="decimal" value={values.price} onChange={set('price')} placeholder="e.g. 499 or 499.50" />
         </FormField>
         <FormField
           label="Total seats"

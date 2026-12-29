@@ -10,5 +10,11 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
+    // npm run test:coverage: app code only, without tests, demo data and type files.
+    coverage: {
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.test.*', 'src/test/**', 'src/mocks/**', 'src/types/**'],
+      reporter: ['text', 'html'],
+    },
   },
 })
