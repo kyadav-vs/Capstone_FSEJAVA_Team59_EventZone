@@ -183,6 +183,54 @@ class OrganiserEventServiceTest {
         assertThat(service.listMyEvents(organiser)).isEmpty();
     }
 
+    @Test
+    void getMyEventReturnsEventWithItsTicketCategories() {
+        Event event = event(organiser);
+        TicketCategory vip = new TicketCategory();
+        vip.setId(UUID.randomUUID());
+        TicketCategoryResponse vipResponse = new TicketCategoryResponse(vip.getId(), "VIP", BigDecimal.TEN,
+                10, 10, 0, 0, BigDecimal.ZERO);
+        when(eventRepository.findById(event.getId())).thenReturn(Optional.of(event));
+        when(ticketCategoryRepository.findByEventIdOrderByPriceAsc(event.getId())).thenReturn(List.of(vip));
+        when(mapper.toResponses(List.of(vip))).thenReturn(List.of(vipResponse));
+
+        OrganiserEventResponse response = service.getMyEvent(event.getId(), organiser);
+
+        assertThat(response.id()).isEqualTo(event.getId());
+        assertThat(response.categoryName()).isEqualTo("Concert");
+        assertThat(response.ticketCategories()).containsExactly(vipResponse);
+    }
+
+    @Test
+    void getMyEventOfAnotherOrganiserIsForbidden() {
+        Event event = event(organiser);
+        when(eventRepository.findById(event.getId())).thenReturn(Optional.of(event));
+
+        assertThatThrownBy(() -> service.getMyEvent(event.getId(), otherOrganiser))
+                .isInstanceOf(ForbiddenException.class);
+    }
+
+    @Test
+    void createWithNullCoverImageStoresNull() {
+        when(categoryRepository.findById(concert.getId())).thenReturn(Optional.of(concert));
+        when(eventRepository.saveAndFlush(any(Event.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        OrganiserEventResponse response = service.create(request("Rock Night", null), organiser);
+
+        assertThat(response.coverImageUrl()).isNull();
+    }
+
+    @Test
+    void createTrimsCoverImageUrl() {
+        when(categoryRepository.findById(concert.getId())).thenReturn(Optional.of(concert));
+        when(eventRepository.saveAndFlush(any(Event.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        OrganiserEventResponse response = service.create(request("Rock Night", "  https://img.test/a.png "),
+                organiser);
+
+        assertThat(response.coverImageUrl()).isEqualTo("https://img.test/a.png");
+    }
+
     private EventRequest request(String title, String coverUrl) {
         return new EventRequest(title, "Description", OffsetDateTime.now().plusDays(10), "Venue",
                 coverUrl, concert.getId());

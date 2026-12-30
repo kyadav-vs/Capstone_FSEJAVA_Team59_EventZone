@@ -185,6 +185,24 @@ class TicketCategoryServiceTest {
         });
     }
 
+    @Test
+    void updateOfMissingCategoryIsNotFound() {
+        UUID missing = UUID.randomUUID();
+        when(ticketCategoryRepository.findByIdForUpdate(missing)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.update(missing, new TicketCategoryRequest("VIP", BigDecimal.TEN, 10),
+                organiser)).isInstanceOf(ResourceNotFoundException.class);
+    }
+
+    @Test
+    void deleteOfMissingCategoryIsNotFound() {
+        UUID missing = UUID.randomUUID();
+        when(ticketCategoryRepository.findByIdForUpdate(missing)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.delete(missing, organiser)).isInstanceOf(ResourceNotFoundException.class);
+        verify(ticketCategoryRepository, never()).delete(any());
+    }
+
     private TicketCategory category(int total, int available) {
         TicketCategory t = new TicketCategory();
         t.setId(UUID.randomUUID());

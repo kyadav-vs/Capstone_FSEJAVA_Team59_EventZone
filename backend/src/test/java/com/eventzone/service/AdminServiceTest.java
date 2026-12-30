@@ -3,7 +3,11 @@ package com.eventzone.service;
 import com.eventzone.constants.BookingStatus;
 import com.eventzone.constants.UserRole;
 import com.eventzone.dto.AdminStatsResponse;
+import com.eventzone.dto.AdminEventResponse;
+import com.eventzone.dto.TicketCategoryResponse;
 import com.eventzone.entity.Event;
+import com.eventzone.entity.EventCategory;
+import com.eventzone.entity.TicketCategory;
 import com.eventzone.entity.User;
 import com.eventzone.error.ApiException;
 import com.eventzone.mapper.TicketCategoryMapper;
@@ -19,6 +23,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -75,6 +80,42 @@ class AdminServiceTest {
         when(eventRepository.findAllForAdmin()).thenReturn(List.of());
 
         assertThat(service.listAllEvents()).isEmpty();
+    }
+
+    @Test
+    void listAllEventsAttachesEachTicketCategoryToItsEvent() {
+        User organiser = user(UserRole.ORGANISER);
+        EventCategory concert = new EventCategory();
+        concert.setId(UUID.randomUUID());
+        concert.setName("Concert");
+        Event first = adminEvent(organiser, concert, "First");
+        Event second = adminEvent(organiser, concert, "Second");
+        TicketCategory vip = new TicketCategory();
+        vip.setId(UUID.randomUUID());
+        vip.setEvent(first);
+        TicketCategoryResponse vipResponse = new TicketCategoryResponse(vip.getId(), "VIP", BigDecimal.TEN, 10, 8,
+                1, 2, BigDecimal.valueOf(20));
+        when(eventRepository.findAllForAdmin()).thenReturn(List.of(first, second));
+        when(ticketCategoryRepository.findByEventIdInOrderByPriceAsc(List.of(first.getId(), second.getId())))
+                .thenReturn(List.of(vip));
+        when(ticketCategoryMapper.toResponses(List.of(vip))).thenReturn(List.of(vipResponse));
+
+        List<AdminEventResponse> events = service.listAllEvents();
+
+        assertThat(events).extracting(AdminEventResponse::title).containsExactly("First", "Second");
+        assertThat(events.get(0).ticketCategories()).containsExactly(vipResponse);
+        assertThat(events.get(1).ticketCategories()).isEmpty();
+        assertThat(events.get(0).organiserName()).isEqualTo("Someone");
+        assertThat(events.get(0).categoryName()).isEqualTo("Concert");
+    }
+
+    private static Event adminEvent(User organiser, EventCategory category, String title) {
+        Event event = new Event();
+        event.setId(UUID.randomUUID());
+        event.setOrganiser(organiser);
+        event.setCategory(category);
+        event.setTitle(title);
+        return event;
     }
 
     @Test
