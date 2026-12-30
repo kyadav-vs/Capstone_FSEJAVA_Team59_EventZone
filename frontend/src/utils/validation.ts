@@ -53,10 +53,13 @@ export function validateTicket(v: TicketFormValues): Partial<Record<keyof Ticket
   const errors: Partial<Record<keyof TicketFormValues, string>> = {}
   if (!v.name.trim()) errors.name = 'Name is required'
   else if (v.name.trim().length > 100) errors.name = 'Name must be 100 characters or less'
-  const price = Number(v.price)
-  if (v.price.trim() === '' || Number.isNaN(price)) errors.price = 'Enter a price'
-  else if (price < 0) errors.price = 'Price cannot be negative'
-  else if (!/^\d+(\.\d{1,2})?$/.test(v.price.trim())) errors.price = 'Use at most 2 decimals'
+  // The price is a plain text box, so letters, commas and "1e3" must be rejected here.
+  const price = v.price.trim()
+  if (price === '') errors.price = 'Enter a price'
+  else if (/^-\d+(\.\d+)?$/.test(price)) errors.price = 'Price cannot be negative'
+  else if (!/^\d+(\.\d+)?$/.test(price)) errors.price = 'Enter numbers only, e.g. 499 or 499.50'
+  else if (!/^\d+(\.\d{1,2})?$/.test(price)) errors.price = 'Use at most 2 decimals'
+  else if (!/^0*\d{1,10}(\.|$)/.test(price)) errors.price = 'Price is too large'
   const seats = Number(v.totalSeats)
   if (v.totalSeats.trim() === '' || !Number.isInteger(seats)) errors.totalSeats = 'Enter a whole number'
   else if (seats < 1) errors.totalSeats = 'At least 1 seat'
